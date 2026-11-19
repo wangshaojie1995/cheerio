@@ -446,11 +446,7 @@ export function prop<T extends AnyNode>(
       case 'tagName':
       case 'nodeName': {
         if (!isTag(el)) return;
-        /*
-         * Only HTML elements in an HTML document are upper-cased. XML documents
-         * and SVG/MathML elements keep the name as written.
-         * See https://dom.spec.whatwg.org/#dom-element-tagname
-         */
+        // Only HTML elements in an HTML document have upper-cased names.
         return this.options.xmlMode ||
           (el.namespace !== undefined && el.namespace !== HTML_NAMESPACE)
           ? el.name
